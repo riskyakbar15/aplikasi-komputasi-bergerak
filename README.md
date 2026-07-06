@@ -71,26 +71,30 @@ aplikasi-komputasi-bergerak/
 
 ## Konfigurasi Firebase
 
-Konfigurasi Firebase berada di [lib/firebase.ts](lib/firebase.ts). Ganti nilai `firebaseConfig` dengan kredensial project Firebase Anda sendiri:
+Konfigurasi Firebase dibaca dari file `.env` (tidak disertakan di repo). Salin `.env.example` menjadi `.env`, lalu isi dengan kredensial project Firebase Anda:
 
-```ts
-const firebaseConfig = {
-  apiKey: "...",
-  authDomain: "...",
-  databaseURL:
-    "https://<project-id>-default-rtdb.<region>.firebasedatabase.app",
-  projectId: "...",
-  storageBucket: "...",
-  messagingSenderId: "...",
-  appId: "...",
-};
+```bash
+cp .env.example .env
 ```
+
+```env
+EXPO_PUBLIC_FIREBASE_API_KEY=...
+EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=...
+EXPO_PUBLIC_FIREBASE_DATABASE_URL=https://<project-id>-default-rtdb.<region>.firebasedatabase.app
+EXPO_PUBLIC_FIREBASE_PROJECT_ID=...
+EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=...
+EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=...
+EXPO_PUBLIC_FIREBASE_APP_ID=...
+```
+
+Nilai dapat diambil dari Firebase Console > **Project settings** > **Your apps** (Web app).
 
 Catatan:
 
-- `databaseURL` **wajib** diisi agar Realtime Database berfungsi.
+- `EXPO_PUBLIC_FIREBASE_DATABASE_URL` **wajib** diisi agar Realtime Database berfungsi.
 - Aktifkan **Realtime Database** di Firebase Console (mode uji cukup untuk demo).
-- Konfigurasi ini bersifat publik (client-side); keamanan diatur melalui Database Rules.
+- Variabel berprefiks `EXPO_PUBLIC_` otomatis dibaca oleh Expo dan dibaca di [lib/firebase.ts](lib/firebase.ts).
+- Setelah mengubah `.env`, jalankan ulang server dengan `npx expo start --clear`.
 - Contoh aturan keamanan tersedia di [database.rules.json](database.rules.json). Salin isinya ke tab **Rules** pada Realtime Database agar penulisan hanya diperbolehkan pada node `locations` dengan struktur yang valid.
 
 ## Menjalankan Aplikasi

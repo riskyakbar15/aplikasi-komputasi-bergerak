@@ -1,16 +1,16 @@
 import { getApp, getApps, initializeApp } from "firebase/app";
 import { getDatabase } from "firebase/database";
 
-// Konfigurasi project Firebase (Realtime Database).
+// Konfigurasi project Firebase dibaca dari environment variable (.env).
+// Variabel dengan prefiks EXPO_PUBLIC_ otomatis tersedia di aplikasi Expo.
 const firebaseConfig = {
-  apiKey: "AIzaSyAHKo6zO9nZduyLsMLx2bnyRdmosrY_jXw",
-  authDomain: "aplikasi-lokasi-realtime.firebaseapp.com",
-  databaseURL:
-    "https://aplikasi-lokasi-realtime-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "aplikasi-lokasi-realtime",
-  storageBucket: "aplikasi-lokasi-realtime.firebasestorage.app",
-  messagingSenderId: "431297734872",
-  appId: "1:431297734872:web:53882842870b221e4f8fad",
+  apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  databaseURL: process.env.EXPO_PUBLIC_FIREBASE_DATABASE_URL,
+  projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
 };
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
